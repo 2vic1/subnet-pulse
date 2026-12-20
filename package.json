@@ -1,0 +1,11 @@
+{
+  "name": "subnet-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Bittensor subnet dashboard powered by the public Finney RPC",
+  "scripts": {
+    "test": "node --test",
+    "refresh": "python refresh.py"
+  }
+}

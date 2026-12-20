@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subnet Pulse — Bittensor subnet explorer</title>
+  <meta name="description" content="A read-only, dependency-free dashboard for Bittensor subnets: stake, volume, price and validator settings from the Finney chain.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="pulse"></span>
+      <div>
+        <strong>Subnet Pulse</strong>
+        <small>Bittensor Finney · read-only</small>
+      </div>
+    </div>
+    <div class="meta">
+      <span id="block-meta">block —</span>
+      <span id="time-meta">—</span>
+      <button id="reload" class="btn">Reload snapshot</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>What is the Bittensor network doing <em>right now</em>?</h1>
+      <p>Stake, trading volume, alpha price and validator settings for every subnet, pulled straight from the chain. No wallet, no API key.</p>
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Top subnets by stake</h2>
+        <p class="hint">Root subnet #0 excluded · TAO</p>
+      </div>
+      <div id="chart-stake" class="chart"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Top subnets by volume</h2>
+        <p class="hint">Root subnet #0 excluded · TAO</p>
+      </div>
+      <div id="chart-volume" class="chart"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>All subnets</h2>
+        <input id="filter" type="search" placeholder="Filter by netuid…" aria-label="Filter by netuid">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="netuid">NetUID</th>
+              <th data-sort="stake_tao">Stake (TAO)</th>
+              <th data-sort="volume_tao">Volume (TAO)</th>
+              <th data-sort="price_tao">Alpha price (TAO)</th>
+              <th data-sort="tempo">Tempo</th>
+              <th data-sort="max_validators">Max validators</th>
+              <th data-sort="burn_tao">Burn (TAO)</th>
+              <th data-sort="immunity_period">Immunity (blocks)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel how">
+      <h2>How it works</h2>
+      <ol>
+        <li><code>refresh.py</code> opens a WebSocket to the public Finney RPC.</li>
+        <li>It pages <code>state_getKeysPaged</code> for <code>SubtensorModule</code> storage items (stake, volume, price, tempo, burn, validator limits).</li>
+        <li>Keys are hashed with <code>twox128</code> and values decoded as little-endian SCALE integers; the result is saved to <code>data/subnets.json</code>.</li>
+        <li>This page reads that snapshot — it never talks to a wallet or sends a transaction.</li>
+      </ol>
+      <p class="sources">Data source: <code>wss://entrypoint-finney.opentensor.ai:443</code> · Docs: <a href="https://docs.learnbittensor.org/" target="_blank" rel="noopener">docs.learnbittensor.org</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Subnet Pulse — an entry for the 2026 Bittensor Global Hackathon (Tools &amp; Infrastructure). Read-only snapshot, not financial advice.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
