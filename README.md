@@ -2,7 +2,7 @@
 
 A read-only Bittensor subnet dashboard for the **2026 Bittensor Global Hackathon — Tools & Infrastructure** track.
 
-Live site: *pending GitHub Pages deployment*
+Live site: https://2vic1.github.io/subnet-pulse/
 
 ## What it does
 
